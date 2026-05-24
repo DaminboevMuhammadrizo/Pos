@@ -1,0 +1,108 @@
+/* 1. ENG TEPADA: @import har doim birinchi turishi shart */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+/* 2. KEYIN: Tailwind buyruqlari */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 220 25% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 10%;
+    --primary: 220 70% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 15% 92%;
+    --secondary-foreground: 220 25% 15%;
+    --muted: 220 15% 94%;
+    --muted-foreground: 220 10% 45%;
+    --accent: 35 95% 55%;
+    --accent-foreground: 35 95% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 15% 88%;
+    --input: 220 15% 88%;
+    --ring: 220 70% 45%;
+    --radius: 0.75rem;
+    --receipt-bg: 45 30% 96%;
+    --receipt-border: 45 15% 85%;
+    --receipt-shadow: 0 8px 30px -8px hsl(220 25% 10% / 0.12);
+  }
+
+  .dark {
+    --background: 220 25% 8%;
+    --foreground: 220 15% 95%;
+    --card: 220 25% 12%;
+    --card-foreground: 220 15% 95%;
+    --primary: 220 70% 55%;
+    --border: 220 20% 20%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+  .font-mono { font-family: 'JetBrains Mono', monospace; }
+}
+
+/* 3. PRINTER SOZLAMALARI (Mac uchun optimallashtirilgan) */
+@media print {
+
+  @page {
+    size: 80mm auto;
+    margin: 0;
+  }
+
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  /* Saytni yashirish */
+  body > *:not(.print-container-wrapper) {
+    display: none !important;
+  }
+
+  /* Chek konteyneri */
+  .print-container {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 80mm;
+  }
+
+  /* ENG MUHIM JOY */
+  .receipt-wrapper {
+    width: 80mm;
+    box-sizing: border-box;
+
+    padding-top: 20mm;     /* BOSHI 20mm */
+    padding-bottom: 20mm;  /* OXIRI 20mm */
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .text-content {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14pt;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: black;
+  }
+}
+
+@layer components {
+  .receipt-paper {
+    background: hsl(var(--receipt-bg));
+    border: 1px solid hsl(var(--receipt-border));
+    box-shadow: var(--receipt-shadow);
+  }
+}
